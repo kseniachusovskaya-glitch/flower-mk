@@ -1,0 +1,11 @@
+// Настройки для автодеплоя воркера из GitHub (Cloudflare Workers Builds).
+// Секреты (BOT_TOKEN, CHAT_ID, TG_SECRET) задаются в панели Cloudflare и здесь не хранятся.
+{
+  "name": "flower-mk-bot",
+  "main": "worker/worker.js",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true,
+  "kv_namespaces": [
+    { "binding": "DB", "id": "e03ddad3db514f1eb97569894961d911" }
+  ]
+}
