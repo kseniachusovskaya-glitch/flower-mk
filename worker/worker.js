@@ -214,7 +214,7 @@ async function handleUpdate(u, env) {
   const m = u.message;
   if (!m || !m.text) return;
   const chat = String(m.chat.id);
-  if (!admins(env).includes(chat)) { await say(env, chat, "Это служебный бот мастер-классов. Записаться можно на сайте."); return; }
+  if (!admins(env).includes(chat)) { await say(env, chat, `Это служебный бот мастер-классов. Записаться можно на сайте.\n\nВаш id: ${chat} — если вы администратор, впишите его в CHAT_ID в настройках воркера.`); return; }
   if (!env.DB) { await say(env, chat, "Хранилище не подключено: добавьте KV-привязку DB в настройках воркера."); return; }
 
   const text = m.text.trim(), cmd = text.split(/\s+/)[0].replace(/@\w+$/, "").toLowerCase();
