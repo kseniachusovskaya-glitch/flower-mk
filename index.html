@@ -122,6 +122,8 @@
   .pay .amount{font-size:34px;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--berry)}
   .pay p{color:var(--muted);font-size:14px;margin:6px 0}
   .pay .btn{width:100%;margin-top:10px}
+  .pay-help{text-align:left;margin-top:12px;font-size:14px;border-radius:12px;padding:12px 14px}
+  .pay-help p{font-size:14px}
   .sbp-note{font-size:13px;color:var(--muted);margin-top:12px}
 
   .cal{background:var(--cream);border-radius:14px;padding:14px 16px;margin-top:18px;text-align:left}
@@ -283,6 +285,11 @@
         <img class="qr" src="img/qr-sbp.png" alt="QR-код для оплаты через СБП">
         <p>Отсканируйте камерой телефона или нажмите кнопку — откроется приложение банка</p>
         <a class="btn btn-green" id="payLink" href="#" target="_blank" rel="noopener">Оплатить через СБП</a>
+        <a class="btn btn-light" href="img/qr-sbp.png" download="QR-oplata-SBP.png">Сохранить QR-код в галерею</a>
+        <details class="pay-help"><summary>Не открывается оплата с телефона?</summary>
+          <p>Сохраните QR-код кнопкой выше, откройте приложение своего банка → «Оплата по QR» (или «Сканировать») → «Загрузить из галереи» и выберите сохранённую картинку. Сумма 1 000 ₽ подставится сама.</p>
+          <p>Браузер может предупреждать о «незащищённом подключении» на странице СБП: с 19 ноября 2026 СБП перешла на российские сертификаты, которые iPhone и часть браузеров не знают. Оплата через приложение банка этого не касается.</p>
+        </details>
         <p class="sbp-note" id="multiNote" style="display:none"></p>
 
         <div id="done">
