@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодние флористические мастер-классы · запись</title>
+<meta name="claude:search" content="Одностраничный сайт записи на новогодние мастер-классы по флористике. Посетитель выбирает дату, композицию из живой хвои и число участников, оставляет заявку и вносит предоплату по QR-коду СБП. Тёмно-зелёная праздничная тема с фото композиций, как лендинг студии.">
+<meta name="description" content="Новогодние мастер-классы по флористике 20 и 27 декабря. Композиция в стаканчике, в шляпной коробке, ёлочка 30 см. Музыка, угощения, фотосъёмка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#1f3d2f; --pine-2:#2e5641; --berry:#b3262e; --gold:#c39a4b;
+    --cream:#faf6ef; --paper:#ffffff; --ink:#22261f; --muted:#6b6f66; --line:#e7e0d3;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:17px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+  h2{font-size:clamp(32px,5vw,46px);color:var(--pine)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;color:var(--berry);margin-bottom:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 28px;font:600 16px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s, background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--berry);color:#fff}
+  .btn-primary:hover{background:#9a1f26}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .btn-green{background:var(--pine);color:#fff}
+  .btn-green:hover{background:var(--pine-2)}
+  .btn-light{background:#fff;color:var(--pine);border:1.5px solid var(--line)}
+
+  /* hero */
+  .hero{background:var(--pine);color:#fff;padding:0;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(195,154,75,.25),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(179,38,46,.25),transparent 50%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+  .hero h1{font-size:clamp(42px,6.5vw,72px);color:#fff}
+  .hero h1 em{font-style:italic;color:#f1d79c}
+  .hero p.lead{font-size:19px;opacity:.9;max-width:520px}
+  .dates{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 30px}
+  .date-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 16px;line-height:1.25}
+  .date-chip b{font-size:20px;display:block}
+  .date-chip span{font-size:14px;opacity:.85;display:block}
+  .date-chip .left{color:#f1d79c;opacity:1;font-weight:600}
+  .date-chip .left:empty{display:none}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-photos img{border-radius:var(--r);aspect-ratio:3/4;object-fit:cover;width:100%}
+  .hero-photos img:nth-child(2){margin-top:40px}
+
+  /* included */
+  .perks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+  .perk{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .perk .ic{font-size:30px;margin-bottom:8px}
+  .perk h3{font-family:Manrope,sans-serif;font-size:17px;font-weight:700;margin-bottom:4px}
+  .perk p{margin:0;color:var(--muted);font-size:15px}
+
+  /* compositions */
+  .comps{background:var(--paper)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+  .card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+  .gallery{position:relative;aspect-ratio:4/5;background:#eee;overflow:hidden}
+  .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+  .gallery img.on{opacity:1}
+  .gallery .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+  .gallery .dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer}
+  .gallery .dots button.on{background:#fff}
+  .gallery .nav{position:absolute;top:0;bottom:0;width:40%;z-index:1;cursor:pointer;background:none;border:0}
+  .gallery .nav.prev{left:0}.gallery .nav.next{right:0}
+  .card-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:28px;color:var(--pine);margin-bottom:6px}
+  .card p{color:var(--muted);margin:0 0 16px;font-size:15px;flex:1}
+  .price{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .price b{font-size:26px;color:var(--berry);font-family:"Cormorant Garamond",serif}
+  .price small{color:var(--muted);font-size:14px}
+  .card .btn{margin-top:14px;width:100%}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;counter-reset:s}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 22px 70px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--pine);color:#fff;font-weight:700;display:grid;place-items:center}
+  .step h3{font-family:Manrope,sans-serif;font-size:17px;font-weight:700;margin-bottom:4px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+
+  /* booking */
+  .booking{background:var(--pine);color:#fff}
+  .booking h2{color:#fff}
+  .book-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:24px;align-items:start}
+  .panel{background:var(--paper);color:var(--ink);border-radius:22px;padding:28px}
+  .field{margin-bottom:18px}
+  .field>label,.field>.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+  input[type=text],input[type=tel],select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pine-2)}
+  textarea{min-height:76px;resize:vertical}
+  .opts{display:grid;gap:8px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt label{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
+  .opt label small{color:var(--muted)}
+  .opt input:checked+label{border-color:var(--pine);background:#eef4ef;box-shadow:inset 0 0 0 1px var(--pine)}
+  .opt input:focus-visible+label{outline:2px solid var(--gold)}
+  .opt.full label{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .counter{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;width:max-content}
+  .counter button{width:44px;height:46px;border:0;background:#f4f1ea;font-size:20px;cursor:pointer}
+  .counter output{width:48px;text-align:center;font-weight:700}
+  .summary{background:var(--cream);border-radius:14px;padding:16px 18px;margin:8px 0 18px;font-size:15px}
+  .summary div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+  .summary .total{font-weight:700;font-size:17px;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+  .err{color:var(--berry);font-size:14px;margin-top:6px;display:none}
+  .consent{font-size:13px;color:var(--muted);margin-top:12px}
+
+  .pay{text-align:center}
+  .pay h3{font-size:30px;color:var(--pine)}
+  .pay .qr{width:210px;height:210px;margin:14px auto;border:1px solid var(--line);border-radius:14px;padding:8px;background:#fff;image-rendering:pixelated}
+  .pay .amount{font-size:34px;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--berry)}
+  .pay p{color:var(--muted);font-size:14px;margin:6px 0}
+  .pay .btn{width:100%;margin-top:10px}
+  .sbp-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+  #done{display:none}
+  #done.show{display:block}
+  .send-row{display:grid;gap:10px;margin-top:14px}
+  .wa{background:#25d366;color:#fff}.wa:hover{background:#1eb757}
+  .tg{background:#2aabee;color:#fff}.tg:hover{background:#1d97d6}
+  .msg-preview{text-align:left;white-space:pre-wrap;background:var(--cream);border-radius:12px;padding:14px;font-size:14px;margin-top:10px;border:1px dashed var(--line)}
+
+  /* info */
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .info{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .info h3{font-family:Manrope,sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+  .info p{margin:0}
+  .todo{background:#fff3cd;border-radius:6px;padding:0 4px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:10px 0 0;color:var(--muted)}
+
+  footer{background:#152a20;color:rgba(255,255,255,.75);padding:30px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .sticky-cta{display:none}
+  @media (max-width:860px){
+    section{padding:54px 0}
+    .hero .wrap{grid-template-columns:1fr;padding-top:40px}
+    .hero-photos{order:-1}
+    .hero-photos img{aspect-ratio:1/1}
+    .hero-photos img:nth-child(2){margin-top:0}
+    .perks{grid-template-columns:1fr 1fr}
+    .cards,.steps,.info-grid{grid-template-columns:1fr}
+    .book-grid{grid-template-columns:1fr}
+    .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:20}
+    .sticky-cta .btn{width:100%;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+    body{padding-bottom:76px}
+  }
+  @media (max-width:420px){ .row2,.opts.two{grid-template-columns:1fr} .panel{padding:20px} }
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+  НАСТРОЙКИ САЙТА — всё, что нужно поменять, находится в блоке CONFIG
+  внизу страницы (в теге <script>). Ищите слово CONFIG.
+================================================================= -->
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#f1d79c">Новогодние мастер-классы</div>
+      <h1>Соберите свою <em>новогоднюю</em> композицию из живой хвои</h1>
+      <p class="lead">Уютный мастер-класс в смешанной группе: музыка, угощения и фотосъёмка процесса. Опыт не нужен — всё покажем и поможем.</p>
+      <div class="dates" id="heroDates"></div>
+      <div class="hero-cta">
+        <a href="#book" class="btn btn-primary">Записаться</a>
+        <a href="#compositions" class="btn btn-ghost">Выбрать композицию</a>
+      </div>
+    </div>
+    <div class="hero-photos">
+      <img src="img/box-3.jpg" alt="Композиция в шляпной коробке с красными шарами">
+      <img src="img/tree-1.jpg" alt="Ёлочка из живой хвои с шишками">
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Что вас ждёт</div>
+    <h2>Праздничная атмосфера и красивый результат</h2>
+    <div class="perks">
+      <div class="perk"><div class="ic">🌲</div><h3>Все материалы</h3><p>Живая хвоя, декор, кашпо или коробка — всё уже включено</p></div>
+      <div class="perk"><div class="ic">🎶</div><h3>Музыка</h3><p>Новогоднее настроение с первой минуты</p></div>
+      <div class="perk"><div class="ic">🍪</div><h3>Угощения</h3><p>Чай, сладости и праздничный стол</p></div>
+      <div class="perk"><div class="ic">📸</div><h3>Фотосъёмка</h3><p>Красивые кадры процесса и вас с готовой композицией</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="comps" id="compositions">
+  <div class="wrap">
+    <div class="eyebrow">Композиции</div>
+    <h2>Выберите, что будете собирать</h2>
+    <p style="color:var(--muted);max-width:640px;margin:0">Стоимость участия — от 1 500 ₽ и зависит от композиции. Можно повторить пример с фото или воплотить свою задумку.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Как записаться</div>
+    <h2>Три простых шага</h2>
+    <div class="steps">
+      <div class="step"><h3>Оставьте заявку</h3><p>Выберите дату и композицию, оставьте имя и телефон — заявка сразу придёт мастеру.</p></div>
+      <div class="step"><h3>Внесите предоплату</h3><p><b id="prepayTxt">1 000 ₽</b> по QR-коду или ссылке через СБП — место закрепляется за вами.</p></div>
+      <div class="step"><h3>Получите подтверждение</h3><p>Нажмите «Я внёс(ла) предоплату» — мастер проверит оплату и свяжется с вами.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="book">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#f1d79c">Запись</div>
+    <h2>Записаться на мастер-класс</h2>
+
+    <div class="book-grid">
+      <form class="panel" id="form" novalidate>
+        <div class="field">
+          <span class="lbl">Дата и время</span>
+          <div class="opts two" id="dateOpts"></div>
+          <div class="err" id="errDate">Выберите дату</div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">Композиция</span>
+          <div class="opts" id="compOpts"></div>
+          <div class="err" id="errComp">Выберите композицию</div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" autocomplete="name" placeholder="Анна">
+            <div class="err" id="errName">Укажите имя</div>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" autocomplete="tel" placeholder="+7 900 000-00-00">
+            <div class="err" id="errPhone">Укажите телефон</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">Количество участников</span>
+          <div class="counter">
+            <button type="button" id="minus" aria-label="Меньше">−</button>
+            <output id="qty">1</output>
+            <button type="button" id="plus" aria-label="Больше">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="comment">Комментарий <span style="font-weight:400;color:var(--muted)">(необязательно)</span></label>
+          <textarea id="comment" placeholder="Например: хочу свою задумку — в белых тонах"></textarea>
+        </div>
+
+        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <div class="summary" id="summary"></div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%">Отправить заявку и перейти к оплате</button>
+        <p class="consent"><b id="ageNote"></b> Нажимая кнопку, вы соглашаетесь на обработку имени и телефона для записи на мастер-класс.</p>
+      </form>
+
+      <div class="panel pay" id="payPanel">
+        <h3>Предоплата</h3>
+        <div class="amount" id="payAmount">1 000 ₽</div>
+        <p id="payHint">за одного участника, остаток — на мастер-классе</p>
+        <img class="qr" src="img/qr-sbp.png" alt="QR-код для оплаты через СБП">
+        <p>Отсканируйте камерой телефона или нажмите кнопку — откроется приложение банка</p>
+        <a class="btn btn-green" id="payLink" href="#" target="_blank" rel="noopener">Оплатить через СБП</a>
+        <p class="sbp-note" id="multiNote" style="display:none"></p>
+
+        <div id="done">
+          <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+          <div id="sentOk">
+            <h3 style="font-size:24px">✅ Заявка отправлена</h3>
+            <p>Внесите предоплату выше, затем нажмите кнопку — мастер проверит оплату и подтвердит запись.</p>
+            <button type="button" class="btn btn-primary" id="paidBtn" style="width:100%;margin-top:10px">Я внёс(ла) предоплату</button>
+            <p id="paidOk" style="display:none;color:var(--pine);font-weight:600">Спасибо! Мы свяжемся с вами для подтверждения 🌲</p>
+          </div>
+          <div id="fallback" style="display:none">
+            <h3 style="font-size:24px">Отправьте заявку</h3>
+            <p id="fbText">Отправьте заявку в мессенджер одним нажатием — после оплаты можно приложить скриншот чека.</p>
+            <div class="send-row">
+              <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+              <a class="btn tg" id="sendTg" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+            </div>
+            <p id="tgNote" style="display:none">Текст заявки скопирован — вставьте его в чат Telegram.</p>
+            <div class="msg-preview" id="preview"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Детали</div>
+    <h2>Где и как</h2>
+    <div class="info-grid">
+      <div class="info"><h3>Адрес</h3><p id="addr"></p></div>
+      <div class="info"><h3>Продолжительность</h3><p id="dur"></p></div>
+      <div class="info"><h3>Контакты</h3><p id="contacts"></p></div>
+    </div>
+
+    <div style="margin-top:28px">
+      <details><summary>Нужен ли опыт?</summary><p>Нет. Мастер-класс подходит для новичков — мастер всё покажет и поможет на каждом шаге.</p></details>
+      <details><summary>Что такое смешанная группа?</summary><p>В одной группе участники собирают разные композиции — каждый выбирает то, что нравится.</p></details>
+      <details><summary>Можно прийти с подругой / ребёнком?</summary><p id="kidsTxt"></p></details>
+      <details><summary>Что если я не смогу прийти?</summary><p id="cancelTxt"></p></details>
+      <details><summary>Будут ли другие даты?</summary><p>Если группы наберутся — добавим ещё даты и время. Напишите нам, если вам неудобны текущие даты.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span id="footName"></span>
+    <span id="footIp"></span>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a href="#book" class="btn btn-primary">Записаться на мастер-класс</a></div>
+
+<script>
+/* =====================================================================
+   CONFIG — меняйте только этот блок.
+   Строки с пометкой ЗАПОЛНИТЬ нужно заменить своими данными.
+===================================================================== */
+const CONFIG = {
+  brand: "Новогодние мастер-классы · Дарья",          // название / имя мастера
+  ipLine: "ИП Титаренко Д. А., ИНН 710000031999",      // реквизиты ИП для подвала
+  whatsapp: "79955057985",                            // номер WhatsApp, только цифры, с 7
+  telegram: "kykysssiki",                             // ник в Telegram без @
+  contactName: "Дарья",
+  phoneShown: "+7 995 505-79-85",                     // телефон для связи
+  address: "Москва, ул. Руставели, 12/7к А, цветочный магазин",
+  duration: "Около 2 часов",                          // при необходимости поправить
+  seatsPerDate: 5,                                    // мест в группе
+  minAge: 10,                                         // минимальный возраст участника
+  cancelPolicy: "Перенос или отмена согласуются по телефону +7 995 505-79-85 не менее чем за 3 суток до мероприятия. При более позднем переносе или отмене предоплата не возвращается.",
+  prepay: 1000,
+  // ЗАПОЛНИТЬ: адрес Cloudflare Worker, который пересылает заявки в Telegram-бота
+  // (например "https://flower-mk-bot.имя.workers.dev"). Пока пусто — заявки уходят через WhatsApp/Telegram-ссылку.
+  botEndpoint: "",
+  payUrl: "https://qr.nspk.ru/AD20101R7E34MPBN85O8339U6L5KNKKV",
+
+  // Даты. Чтобы добавить новую — скопируйте строку и поменяйте значения.
+  dates: [
+    { id: "2026-12-20", title: "20 декабря", day: "воскресенье", time: "12:00" },
+    { id: "2026-12-27", title: "27 декабря", day: "воскресенье", time: "12:00" },
+  ],
+
+  // Композиции и фото (файлы лежат в папке img/)
+  compositions: [
+    { id: "cup",  title: "Композиция в стаканчике", price: 1500,
+      text: "Новогодняя композиция как на примере или ваша задумка. Компактная и очень уютная.",
+      photos: ["img/cup-1.jpg", "img/cup-2.jpg"] },
+    { id: "box",  title: "В шляпной коробке", price: 2700,
+      text: "Пышная композиция из хвои с шарами и декором в шляпной коробке — отличный подарок.",
+      photos: ["img/box-1.jpg", "img/box-2.jpg", "img/box-3.jpg"] },
+    { id: "tree", title: "Ёлочка 30 см", price: 3000,
+      text: "Настоящая ёлочка из живой хвои в кашпо: украсите её на свой вкус.",
+      photos: ["img/tree-1.jpg", "img/tree-2.jpg"] },
+  ],
+};
+/* ===================================================================== */
+
+const rub = n => n.toLocaleString("ru-RU") + " ₽";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// hero dates
+$("heroDates").innerHTML = CONFIG.dates.map(d =>
+  `<div class="date-chip"><b>${d.title}</b><span>${d.day}, ${d.time}</span><span class="left" id="hl${d.id}"></span></div>`).join("") +
+  `<div class="date-chip"><b>${CONFIG.minAge}+</b><span>возраст участников</span></div>` +
+  `<div class="date-chip"><b>${CONFIG.seatsPerDate} мест</b><span>в каждой группе</span></div>`;
+
+// cards
+$("cards").innerHTML = CONFIG.compositions.map(c => `
+  <article class="card">
+    <div class="gallery" data-g>
+      ${c.photos.map((p,i)=>`<img src="${p}" alt="${esc(c.title)} — пример ${i+1}" loading="lazy" class="${i?"":"on"}">`).join("")}
+      ${c.photos.length>1?`<button class="nav prev" aria-label="Предыдущее фото"></button><button class="nav next" aria-label="Следующее фото"></button>
+      <div class="dots">${c.photos.map((_,i)=>`<button class="${i?"":"on"}" aria-label="Фото ${i+1}"></button>`).join("")}</div>`:""}
+    </div>
+    <div class="card-body">
+      <h3>${esc(c.title)}</h3>
+      <p>${esc(c.text)}</p>
+      <div class="price"><b>${rub(c.price)}</b><small>за человека</small></div>
+      <a href="#book" class="btn btn-green" data-pick="${c.id}">Выбрать</a>
+    </div>
+  </article>`).join("");
+
+document.querySelectorAll("[data-g]").forEach(g => {
+  const imgs=[...g.querySelectorAll("img")], dots=[...g.querySelectorAll(".dots button")]; let i=0;
+  const show=n=>{i=(n+imgs.length)%imgs.length;imgs.forEach((im,k)=>im.classList.toggle("on",k===i));dots.forEach((d,k)=>d.classList.toggle("on",k===i));};
+  g.querySelector(".prev")?.addEventListener("click",()=>show(i-1));
+  g.querySelector(".next")?.addEventListener("click",()=>show(i+1));
+  dots.forEach((d,k)=>d.addEventListener("click",()=>show(k)));
+});
+
+// form options
+$("dateOpts").innerHTML = CONFIG.dates.map((d,i) => `
+  <div class="opt"><input type="radio" name="date" id="d${i}" value="${d.id}">
+  <label for="d${i}"><span><b>${d.title}</b><br><small>${d.day}, ${d.time}</small></span></label></div>`).join("");
+$("compOpts").innerHTML = CONFIG.compositions.map(c => `
+  <div class="opt"><input type="radio" name="comp" id="c-${c.id}" value="${c.id}">
+  <label for="c-${c.id}"><span>${esc(c.title)}</span><small>${rub(c.price)}</small></label></div>`).join("");
+
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+  const r = $("c-"+b.dataset.pick); if (r) { r.checked = true; update(); }
+}));
+
+let qty = 1;
+$("minus").onclick = () => { qty = Math.max(1, qty-1); update(); };
+$("plus").onclick  = () => { qty = Math.min(6, qty+1); update(); };
+
+const picked = name => document.querySelector(`input[name=${name}]:checked`)?.value;
+function update(){
+  $("qty").textContent = qty;
+  const c = CONFIG.compositions.find(x => x.id === picked("comp"));
+  const d = CONFIG.dates.find(x => x.id === picked("date"));
+  const total = c ? c.price*qty : 0, pre = CONFIG.prepay*qty;
+  $("summary").innerHTML = `
+    <div><span>Дата</span><span>${d ? d.title+", "+d.time : "—"}</span></div>
+    <div><span>Композиция</span><span>${c ? esc(c.title) : "—"}</span></div>
+    <div><span>Участников</span><span>${qty}</span></div>
+    <div><span>Стоимость</span><span>${c ? rub(total) : "—"}</span></div>
+    <div class="total"><span>Предоплата сейчас</span><span>${rub(pre)}</span></div>
+    ${c ? `<div><span>Остаток на мастер-классе</span><span>${rub(total-pre)}</span></div>` : ""}`;
+  $("payAmount").textContent = rub(pre);
+  $("payHint").textContent = qty > 1 ? `${rub(CONFIG.prepay)} за каждого из ${qty} участников, остаток — на мастер-классе` : "за одного участника, остаток — на мастер-классе";
+  const mn = $("multiNote");
+  if (qty > 1) { mn.style.display="block"; mn.textContent = `Ссылка рассчитана на ${rub(CONFIG.prepay)} — оплатите её ${qty} раза (по одному разу за каждого участника).`; }
+  else mn.style.display="none";
+}
+document.querySelectorAll("input[name=date],input[name=comp]").forEach(r => r.addEventListener("change", update));
+
+let lastBooking = null;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const QKEY = "mkPendingBookings";
+const loadQ = () => { try { return JSON.parse(localStorage.getItem(QKEY) || "[]"); } catch { return []; } };
+const saveQ = q => { try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-10))); } catch {} };
+
+// Одна отправка с несколькими попытками: 4 попытки, пауза 1 → 3 → 6 с.
+// На ошибку данных (400) не повторяем — повтор не поможет.
+async function postWithRetry(payload, onTry){
+  if (!CONFIG.botEndpoint) return false;
+  const waits = [0, 1000, 3000, 6000];
+  for (let i = 0; i < waits.length; i++) {
+    if (waits[i]) await sleep(waits[i]);
+    onTry && onTry(i + 1, waits.length);
+    try {
+      const r = await fetch(CONFIG.botEndpoint, { method:"POST", headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify(payload), signal: AbortSignal.timeout(10000) });
+      if (r.ok) return true;
+      if (r.status === 409) return "full";
+      if (r.status === 400 || r.status === 403) return false;
+    } catch {}
+  }
+  return false;
+}
+async function sendToBot(stage, btn, label){
+  const payload = { ...lastBooking, stage };
+  const ok = await postWithRetry(payload, (n, all) => {
+    if (btn) btn.textContent = n === 1 ? "Отправляем…" : `Связь плохая, пробуем ещё раз (${n} из ${all})…`;
+  });
+  if (btn) btn.textContent = label;
+  if (ok === "full") return "full";
+  if (!ok && CONFIG.botEndpoint) { const q = loadQ(); q.push(payload); saveQ(q); } // дошлём позже
+  return ok;
+}
+// Неотправленные заявки досылаются при следующем открытии сайта и при появлении сети
+let flushing = false;
+async function flushQueue(){
+  if (flushing || !CONFIG.botEndpoint) return; flushing = true;
+  const q = loadQ(), rest = [];
+  for (const p of q) if ((await postWithRetry({ ...p, resent: true })) === false) rest.push(p);
+  saveQ(rest); flushing = false;
+}
+window.addEventListener("online", flushQueue);
+
+// Свободные места: берём у бота. Если бот недоступен — просто не показываем.
+async function loadSlots(){
+  if (!CONFIG.botEndpoint) return;
+  try {
+    const r = await fetch(CONFIG.botEndpoint.replace(/\/$/, "") + "/slots", { signal: AbortSignal.timeout(8000) });
+    const j = await r.json();
+    if (!j.enabled) return;
+    CONFIG.dates.forEach((d, i) => {
+      const left = Math.max(0, j.seats - (j.taken[d.id] || 0));
+      const inp = $("d" + i), sm = inp?.nextElementSibling.querySelector("small");
+      const hl = $("hl" + d.id); if (hl) hl.textContent = left ? `осталось мест: ${left} из ${j.seats}` : "мест нет";
+      if (!sm) return;
+      sm.textContent = `${d.day}, ${d.time} · ` + (left ? `свободно мест: ${left}` : "мест нет");
+      inp.disabled = !left; inp.parentElement.classList.toggle("full", !left);
+      if (!left && inp.checked) { inp.checked = false; update(); }
+    });
+  } catch {}
+}
+loadSlots();
+flushQueue();
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("name").value.trim(), phone = $("phone").value.trim();
+  const checks = { errDate: !!picked("date"), errComp: !!picked("comp"), errName: !!name, errPhone: phone.replace(/\D/g,"").length >= 10 };
+  let ok = true;
+  $("errDate").textContent = "Выберите дату";
+  for (const [k,v] of Object.entries(checks)) { $(k).style.display = v ? "none" : "block"; if (!v) ok = false; }
+  if (!ok) return;
+
+  const c = CONFIG.compositions.find(x => x.id === picked("comp"));
+  const d = CONFIG.dates.find(x => x.id === picked("date"));
+  const comment = $("comment").value.trim();
+  lastBooking = { dateId: d.id, date: `${d.title} (${d.day}), ${d.time}`, comp: `${c.title} — ${rub(c.price)}`,
+                  qty, name, phone, comment, website: $("website").value,
+                  id: Math.random().toString(36).slice(2, 7).toUpperCase() };
+
+  const btn = $("submitBtn"); btn.disabled = true;
+  const sent = await sendToBot("new", btn, "Отправить заявку и перейти к оплате");
+  btn.disabled = false;
+  if (sent === "full") {
+    await loadSlots();
+    $("errDate").textContent = "На эту дату не осталось столько мест — выберите другую дату или уменьшите число участников.";
+    $("errDate").style.display = "block"; $("errDate").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const text =
+`Здравствуйте! Хочу записаться на мастер-класс 🌲 (заявка №${lastBooking.id})
+Дата: ${lastBooking.date}
+Композиция: ${lastBooking.comp}
+Участников: ${qty}
+Имя: ${name}
+Телефон: ${phone}` + (comment ? `\nКомментарий: ${comment}` : "") +
+`\nПредоплата ${rub(CONFIG.prepay*qty)} внесена через СБП.`;
+  $("preview").textContent = text;
+  $("sendWa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  $("sendTg").href = `https://t.me/${CONFIG.telegram}`;
+  $("sentOk").style.display = sent ? "block" : "none";
+  $("fallback").style.display = sent ? "none" : "block";
+  if (!sent && CONFIG.botEndpoint) $("fbText").textContent = "Связь с ботом сейчас не работает. Мы попробуем отправить заявку ещё раз при следующем открытии сайта, но надёжнее продублировать её в мессенджер одним нажатием.";
+  $("paidBtn").style.display = "inline-flex"; $("paidOk").style.display = "none";
+  $("done").classList.add("show");
+  $("payPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("paidBtn").addEventListener("click", async () => {
+  const b = $("paidBtn"); b.disabled = true;
+  const ok = await sendToBot("paid", b, "Я внёс(ла) предоплату");
+  b.disabled = false;
+  if (ok) { b.style.display = "none"; $("paidOk").style.display = "block"; }
+  else { $("sentOk").style.display = "none"; $("fallback").style.display = "block"; }
+});
+$("sendTg").addEventListener("click", () => {
+  navigator.clipboard?.writeText($("preview").textContent).then(() => $("tgNote").style.display = "block").catch(()=>{});
+});
+
+// static texts from config
+$("payLink").href = CONFIG.payUrl;
+$("prepayTxt").textContent = rub(CONFIG.prepay);
+$("addr").textContent = CONFIG.address;
+$("dur").textContent = `${CONFIG.duration}. Группа до ${CONFIG.seatsPerDate} человек. Участники — от ${CONFIG.minAge} лет.`;
+$("kidsTxt").textContent = `Да, укажите количество участников в заявке. Участвовать можно с ${CONFIG.minAge} лет — каждый собирает свою композицию, предоплата вносится за каждого участника.`;
+$("ageNote").textContent = `Участникам должно быть не меньше ${CONFIG.minAge} лет.`;
+$("contacts").innerHTML = `${esc(CONFIG.contactName)}<br><a href="tel:+${CONFIG.whatsapp}">${esc(CONFIG.phoneShown)}</a><br><a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/${CONFIG.telegram}" target="_blank" rel="noopener">Telegram</a>`;
+$("cancelTxt").textContent = CONFIG.cancelPolicy;
+$("footName").textContent = `© ${new Date().getFullYear()} ${CONFIG.brand}`;
+$("footIp").textContent = CONFIG.ipLine;
+update();
+</script>
+</body>
+</html>
