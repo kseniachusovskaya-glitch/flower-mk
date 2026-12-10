@@ -42,7 +42,9 @@
   .hero h1{font-size:clamp(42px,6.5vw,72px);color:#fff}
   .hero h1 em{font-style:italic;color:#f1d79c}
   .hero p.lead{font-size:19px;opacity:.9;max-width:520px}
-  .dates{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 30px}
+  .dates{margin:24px 0 30px;max-width:520px}
+  .date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:12px}
+  .date-grid.date-info{grid-auto-flow:row;margin-top:12px}
   .date-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 16px;line-height:1.25}
   .date-chip b{font-size:20px;display:block}
   .date-chip span{font-size:14px;opacity:.85;display:block}
@@ -404,10 +406,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // hero dates
-$("heroDates").innerHTML = CONFIG.dates.map(d =>
-  `<div class="date-chip"><b>${d.title}</b><span>${d.day}, ${d.time}</span><span class="left" id="hl${d.id}"></span></div>`).join("") +
+// даты — сеткой в 2 колонки (сначала левая колонка сверху вниз, потом правая), ниже — возраст и места
+const half = Math.ceil(CONFIG.dates.length / 2);
+$("heroDates").innerHTML =
+  `<div class="date-grid" style="grid-template-rows:repeat(${half},auto)">` +
+  CONFIG.dates.map(d =>
+    `<div class="date-chip"><b>${d.title}</b><span>${d.day}, ${d.time}</span><span class="left" id="hl${d.id}"></span></div>`).join("") +
+  `</div><div class="date-grid date-info">` +
   `<div class="date-chip"><b>${CONFIG.minAge}+</b><span>возраст участников</span></div>` +
-  `<div class="date-chip"><b>${CONFIG.seatsPerDate} мест</b><span>в каждой группе</span></div>`;
+  `<div class="date-chip"><b>${CONFIG.seatsPerDate} мест</b><span>в каждой группе</span></div></div>`;
 
 // cards
 $("cards").innerHTML = CONFIG.compositions.map(c => `
@@ -540,7 +547,7 @@ async function loadSlots(){
     CONFIG.dates.forEach((d, i) => {
       const left = Math.max(0, j.seats - (j.taken[d.id] || 0));
       const inp = $("d" + i), sm = inp?.nextElementSibling.querySelector("small");
-      const hl = $("hl" + d.id); if (hl) hl.textContent = left ? `осталось мест: ${left} из ${j.seats}` : "мест нет";
+      const hl = $("hl" + d.id); if (hl) hl.textContent = left ? `свободно: ${left} из ${j.seats}` : "мест нет";
       if (!sm) return;
       sm.textContent = `${d.day}, ${d.time} · ` + (left ? `свободно мест: ${left}` : "мест нет");
       inp.disabled = !left; inp.parentElement.classList.toggle("full", !left);
