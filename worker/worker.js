@@ -106,6 +106,32 @@ const buttons = b => ({
   ]] },
 });
 
+// ---------- Календарь ----------
+const EVENT = {
+  title: "Новогодний мастер-класс по флористике",
+  location: "Москва, ул. Руставели, 12/7к А, цветочный магазин",
+  phone: "+7 995 505-79-85",
+  hour: 12, minutes: 0, durationH: 2, tz: 3, // 12:00 по Москве (UTC+3), около 2 часов
+};
+const icsStamp = dt => dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+function icsFor(d, comp) {
+  const [y, m, day] = d.id.split("-").map(Number);
+  const start = new Date(Date.UTC(y, m - 1, day, EVENT.hour - EVENT.tz, EVENT.minutes));
+  const end = new Date(start.getTime() + EVENT.durationH * 3600e3);
+  const desc = (comp ? `Композиция: ${comp}\\n` : "") + `Вопросы и перенос: ${EVENT.phone} (Дарья)`;
+  return [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//flower-mk//RU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:mk-${d.id}-${Math.random().toString(36).slice(2)}@flower-mk`,
+    `DTSTAMP:${icsStamp(new Date())}`,
+    `DTSTART:${icsStamp(start)}`, `DTEND:${icsStamp(end)}`,
+    `SUMMARY:${EVENT.title}`, `LOCATION:${EVENT.location.replace(/,/g, "\\,")}`, `DESCRIPTION:${desc}`,
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Завтра мастер-класс в 12:00", "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:Через 2 часа мастер-класс", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR", "",
+  ].join("\r\n");
+}
+
 // ---------- CORS ----------
 function corsHeaders(origin, env) {
   const allowed = (env.ALLOWED_ORIGIN || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -283,6 +309,18 @@ export default {
     }
 
     if (request.method === "OPTIONS") return new Response(null, { headers });
+
+    // Файл календаря с напоминаниями (iPhone / Mac / Outlook открывают его сразу)
+    if (url.pathname === "/ics" && request.method === "GET") {
+      const d = DATES.find(x => x.id === url.searchParams.get("d"));
+      if (!d) return new Response("unknown date", { status: 404 });
+      const comp = (url.searchParams.get("c") || "").replace(/[\r\n;,\\]/g, " ").slice(0, 80);
+      return new Response(icsFor(d, comp), { headers: {
+        "Content-Type": "text/calendar; charset=utf-8",
+        "Content-Disposition": `inline; filename="master-class-${d.id}.ics"`,
+        "Access-Control-Allow-Origin": "*",
+      } });
+    }
 
     if (url.pathname === "/slots" && request.method === "GET") {
       if (!env.DB) return reply(200, { ok: true, enabled: false });
