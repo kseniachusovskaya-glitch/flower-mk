@@ -36,7 +36,7 @@ worker/worker.js  — код пересыльщика заявок в Telegram (
 6. **Settings → Variables and Secrets** → добавить:
    - `BOT_TOKEN` (Secret) — токен от BotFather
    - `CHAT_ID` (Secret) — id из шага 1 (несколько — через запятую). Только эти люди могут давать боту команды.
-   - `TG_SECRET` (Secret) — придумать длинный пароль из латинских букв и цифр, например `mk2026flowersXy7q9`
+   - `TG_SECRET` (Secret) — придумать свой длинный пароль из латинских букв и цифр (15+ символов, нигде не публиковать)
    - `ALLOWED_ORIGIN` (Text) — адрес сайта, например `https://username.github.io` (без слеша в конце). Пока тестируете — можно не задавать.
 7. Открыть в браузере `https://flower-mk-bot.xxx.workers.dev/setup?key=<TG_SECRET>` — должно написать «Готово!». Это подключает команды бота.
 8. Скопировать адрес воркера `https://flower-mk-bot.xxx.workers.dev`.
