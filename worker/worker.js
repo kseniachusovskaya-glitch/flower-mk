@@ -259,7 +259,12 @@ export default {
 
     // одноразовая настройка webhook и меню команд
     if (url.pathname === "/setup") {
-      if (!env.TG_SECRET || url.searchParams.get("key") !== env.TG_SECRET) return new Response("forbidden", { status: 403 });
+      const txt = (t, status = 200) => new Response(t, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      const key = url.searchParams.get("key") || "";
+      if (!env.TG_SECRET) return txt("Переменная TG_SECRET не найдена в воркере. Добавьте её в Settings → Variables and Secrets (тип Secret) и подождите минуту.", 403);
+      if (!env.BOT_TOKEN) return txt("Переменная BOT_TOKEN не найдена в воркере.", 403);
+      if (key !== env.TG_SECRET) return txt(`Пароль в ссылке не совпадает с TG_SECRET (в ссылке ${key.length} символов, в настройках ${env.TG_SECRET.length}). Проверьте пробелы в начале/конце и регистр букв.`, 403);
+      if (!/^[A-Za-z0-9_-]{1,256}$/.test(env.TG_SECRET)) return txt("TG_SECRET содержит недопустимые символы: Telegram разрешает только латинские буквы, цифры, _ и -. Задайте новый пароль без других символов.", 400);
       const hook = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/setWebhook`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: `${url.origin}/tg`, secret_token: env.TG_SECRET, allowed_updates: ["message", "callback_query"] }),
