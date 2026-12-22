@@ -289,7 +289,7 @@
         <a class="btn btn-green" id="payLink" href="#" target="_blank" rel="noopener">Оплатить через СБП</a>
         <a class="btn btn-light" id="qrSave" href="img/qr-sbp.png" download="QR-oplata-SBP.png">Сохранить QR-код в галерею</a>
         <details class="pay-help"><summary>Не открывается оплата с телефона?</summary>
-          <p>Сохраните QR-код кнопкой выше, откройте приложение своего банка → «Оплата по QR» (или «Сканировать») → «Загрузить из галереи» и выберите сохранённую картинку. Сумма 1 000 ₽ подставится сама.</p>
+          <p>Сохраните QR-код кнопкой выше, откройте приложение своего банка → «Оплата по QR» (или «Сканировать») → «Загрузить из галереи» и выберите сохранённую картинку, затем введите сумму предоплаты, если банк попросит.</p>
           <p>Браузер может предупреждать о «незащищённом подключении» на странице СБП: с 19 ноября 2026 СБП перешла на российские сертификаты, которые iPhone и часть браузеров не знают. Оплата через приложение банка этого не касается.</p>
         </details>
         <p class="sbp-note" id="multiNote" style="display:none"></p>
@@ -377,7 +377,7 @@ const CONFIG = {
   // ЗАПОЛНИТЬ: адрес Cloudflare Worker, который пересылает заявки в Telegram-бота
   // (например "https://flower-mk-bot.имя.workers.dev"). Пока пусто — заявки уходят через WhatsApp/Telegram-ссылку.
   botEndpoint: "https://flower-mk-bot.chusovskaya2002.workers.dev",
-  payUrl: "https://qr.nspk.ru/AD20106UC7TC360I9L9PDA3F7N66RVG3",
+  payUrl: "https://qr.nspk.ru/BS2A006EN8D5CPBJ955ORELTC2PBLNKP?type=01&bank=100000000004&crc=FF09",
 
   // Даты. Чтобы добавить новую — скопируйте строку и поменяйте значения.
   dates: [
@@ -473,7 +473,10 @@ function update(){
   $("payAmount").textContent = rub(pre);
   $("payHint").textContent = qty > 1 ? `${rub(CONFIG.prepay)} за каждого из ${qty} участников, остаток — на мастер-классе` : "за одного участника, остаток — на мастер-классе";
   const mn = $("multiNote");
-  if (qty > 1) { mn.style.display="block"; mn.textContent = `Ссылка рассчитана на ${rub(CONFIG.prepay)} — оплатите её ${qty} раза (по одному разу за каждого участника).`; }
+  // постоянный (статический) QR СБП — сумму клиент вводит сам; одноразовая ссылка — сумма уже подставлена
+  const isStatic = /[?&]type=01\b/.test(CONFIG.payUrl);
+  if (isStatic) { mn.style.display="block"; mn.innerHTML = `В приложении банка введите сумму <b>${rub(CONFIG.prepay*qty)}</b>.`; }
+  else if (qty > 1) { mn.style.display="block"; mn.textContent = `Ссылка рассчитана на ${rub(CONFIG.prepay)} — оплатите её ${qty} раза (по одному разу за каждого участника).`; }
   else mn.style.display="none";
 }
 document.querySelectorAll("input[name=date],input[name=comp]").forEach(r => r.addEventListener("change", update));
@@ -565,8 +568,8 @@ async function loadPayLink(){
   try {
     const r = await fetch(CONFIG.botEndpoint.replace(/\/$/, "") + "/config", { cache: "no-store", signal: AbortSignal.timeout(8000) });
     const j = await r.json();
-    if (!j.payUrl || !/^https:\/\/qr\.nspk\.ru\/[A-Za-z0-9]+$/.test(j.payUrl)) return;
-    CONFIG.payUrl = j.payUrl;
+    if (!j.payUrl || !/^https:\/\/qr\.nspk\.ru\/[A-Za-z0-9]+(\?[A-Za-z0-9=&%._-]*)?$/.test(j.payUrl)) return;
+    CONFIG.payUrl = j.payUrl; update();
     $("payLink").href = j.payUrl;
     if (window.qrcode) {
       const q = qrcode(0, "M"); q.addData(j.payUrl); q.make();

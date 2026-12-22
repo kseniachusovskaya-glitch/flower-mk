@@ -194,7 +194,7 @@ const HELP = `Команды:
 Под каждой заявкой с сайта есть кнопки «✅ Оплата пришла» и «❌ Отменить».`;
 
 // ---------- Ссылка на оплату (меняется из бота) ----------
-const PAY_RE = /https:\/\/qr\.nspk\.ru\/[A-Za-z0-9]{10,64}/;
+const PAY_RE = /https:\/\/qr\.nspk\.ru\/[A-Za-z0-9]{10,64}(\?[A-Za-z0-9=&%._-]{0,200})?/;
 async function getPay(env) { return env.DB ? await env.DB.get("cfg:pay", "json") : null; }
 const mskTime = ts => new Date(ts).toLocaleString("ru-RU", { timeZone: "Europe/Moscow", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
