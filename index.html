@@ -284,10 +284,10 @@
         <h3>Предоплата</h3>
         <div class="amount" id="payAmount">1 000 ₽</div>
         <p id="payHint">за одного участника, остаток — на мастер-классе</p>
-        <img class="qr" src="img/qr-sbp.png" alt="QR-код для оплаты через СБП">
+        <img class="qr" id="payQr" src="img/qr-sbp.png" alt="QR-код для оплаты через СБП">
         <p>Отсканируйте камерой телефона или нажмите кнопку — откроется приложение банка</p>
         <a class="btn btn-green" id="payLink" href="#" target="_blank" rel="noopener">Оплатить через СБП</a>
-        <a class="btn btn-light" href="img/qr-sbp.png" download="QR-oplata-SBP.png">Сохранить QR-код в галерею</a>
+        <a class="btn btn-light" id="qrSave" href="img/qr-sbp.png" download="QR-oplata-SBP.png">Сохранить QR-код в галерею</a>
         <details class="pay-help"><summary>Не открывается оплата с телефона?</summary>
           <p>Сохраните QR-код кнопкой выше, откройте приложение своего банка → «Оплата по QR» (или «Сканировать») → «Загрузить из галереи» и выберите сохранённую картинку. Сумма 1 000 ₽ подставится сама.</p>
           <p>Браузер может предупреждать о «незащищённом подключении» на странице СБП: с 19 ноября 2026 СБП перешла на российские сертификаты, которые iPhone и часть браузеров не знают. Оплата через приложение банка этого не касается.</p>
@@ -355,6 +355,7 @@
 
 <div class="sticky-cta"><a href="#book" class="btn btn-primary">Записаться на мастер-класс</a></div>
 
+<script src="lib/qrcode.js"></script>
 <script>
 /* =====================================================================
    CONFIG — меняйте только этот блок.
@@ -556,6 +557,24 @@ async function loadSlots(){
   } catch {}
 }
 loadSlots();
+
+// Актуальная ссылка на оплату: Дарья присылает её боту, сайт берёт её отсюда и сам рисует QR.
+// Если бот недоступен — остаются ссылка из CONFIG.payUrl и картинка img/qr-sbp.png.
+async function loadPayLink(){
+  if (!CONFIG.botEndpoint) return;
+  try {
+    const r = await fetch(CONFIG.botEndpoint.replace(/\/$/, "") + "/config", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    const j = await r.json();
+    if (!j.payUrl || !/^https:\/\/qr\.nspk\.ru\/[A-Za-z0-9]+$/.test(j.payUrl)) return;
+    CONFIG.payUrl = j.payUrl;
+    $("payLink").href = j.payUrl;
+    if (window.qrcode) {
+      const q = qrcode(0, "M"); q.addData(j.payUrl); q.make();
+      const src = q.createDataURL(10, 20);
+      $("payQr").src = src; $("qrSave").href = src;
+    }
+  } catch {}
+}
 flushQueue();
 
 $("form").addEventListener("submit", async e => {
@@ -616,6 +635,7 @@ $("sendTg").addEventListener("click", () => {
 
 // static texts from config
 $("payLink").href = CONFIG.payUrl;
+loadPayLink();
 $("prepayTxt").textContent = rub(CONFIG.prepay);
 $("addr").textContent = CONFIG.address;
 $("dur").textContent = `${CONFIG.duration}. Группа до ${CONFIG.seatsPerDate} человек. Участники — от ${CONFIG.minAge} лет.`;

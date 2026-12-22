@@ -188,9 +188,15 @@ const HELP = `Команды:
    дата: ${DATES.map(d => d.day).join(" или ")}; композиция: стаканчик / коробка / ёлочка;
    число в конце — сколько человек (по умолчанию 1); телефон и композицию можно не писать
 /cancel ABC12 — отменить запись по номеру
+/pay — текущая ссылка на оплату. Чтобы заменить её на сайте, просто пришлите боту новую ссылку https://qr.nspk.ru/…
 /help — эта подсказка
 
 Под каждой заявкой с сайта есть кнопки «✅ Оплата пришла» и «❌ Отменить».`;
+
+// ---------- Ссылка на оплату (меняется из бота) ----------
+const PAY_RE = /https:\/\/qr\.nspk\.ru\/[A-Za-z0-9]{10,64}/;
+async function getPay(env) { return env.DB ? await env.DB.get("cfg:pay", "json") : null; }
+const mskTime = ts => new Date(ts).toLocaleString("ru-RU", { timeZone: "Europe/Moscow", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
 async function cmdList(env) {
   const list = (await allB(env)).filter(active).sort((a, b) => a.created - b.created);
@@ -246,7 +252,25 @@ async function handleUpdate(u, env) {
   if (!env.DB) { await say(env, chat, "Хранилище не подключено: добавьте KV-привязку DB в настройках воркера."); return; }
 
   const text = m.text.trim(), cmd = text.split(/\s+/)[0].replace(/@\w+$/, "").toLowerCase();
-  if (cmd === "/list") return say(env, chat, await cmdList(env));
+  if (cmd === "/list") {
+    const pay = await getPay(env);
+    const payLine = pay ? `\n\n💳 Ссылка на оплату обновлена ${mskTime(pay.ts)}` : "";
+    return say(env, chat, (await cmdList(env)) + payLine);
+  }
+
+  // новая ссылка на оплату: просто сообщение со ссылкой qr.nspk.ru (или /pay <ссылка>)
+  const payMatch = text.match(PAY_RE);
+  if (payMatch) {
+    const pay = { url: payMatch[0], ts: Date.now(), by: m.from?.first_name || "" };
+    await env.DB.put("cfg:pay", JSON.stringify(pay));
+    return say(env, chat, `✅ Ссылка на оплату обновлена:\n${pay.url}\n\nКнопка и QR-код на сайте поменяются в течение минуты. Чтобы проверить — откройте сайт и обновите страницу.`);
+  }
+  if (cmd === "/pay") {
+    const pay = await getPay(env);
+    return say(env, chat, pay
+      ? `Сейчас на сайте ссылка:\n${pay.url}\nобновлена ${mskTime(pay.ts)}.\n\nЧтобы заменить — пришлите новую ссылку https://qr.nspk.ru/…`
+      : "Ссылка из бота ещё не задавалась — на сайте стоит та, что вписана в код. Пришлите новую ссылку https://qr.nspk.ru/…, и она появится на сайте.");
+  }
 
   if (cmd === "/add") {
     const p = parseAdd(text);
@@ -301,6 +325,7 @@ export default {
         { command: "list", description: "Занятые дни и кто записан" },
         { command: "add", description: "Записать человека вручную" },
         { command: "cancel", description: "Отменить запись по номеру" },
+        { command: "pay", description: "Ссылка на оплату на сайте" },
         { command: "help", description: "Подсказка" },
       ] });
       const kv = env.DB ? "" : "\n⚠️ KV-хранилище DB не подключено — /list и /add работать не будут.";
@@ -320,6 +345,12 @@ export default {
         "Content-Disposition": `inline; filename="master-class-${d.id}.ics"`,
         "Access-Control-Allow-Origin": "*",
       } });
+    }
+
+    if (url.pathname === "/config" && request.method === "GET") {
+      const pay = await getPay(env);
+      return new Response(JSON.stringify({ ok: true, payUrl: pay?.url || null, payTs: pay?.ts || null }),
+        { headers: { ...headers, "Cache-Control": "no-store" } });
     }
 
     if (url.pathname === "/slots" && request.method === "GET") {
