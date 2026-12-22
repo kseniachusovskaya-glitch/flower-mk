@@ -321,7 +321,7 @@ export default {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: `${url.origin}/tg`, secret_token: env.TG_SECRET, allowed_updates: ["message", "callback_query"] }),
       }).then(r => r.json()).catch(e => ({ ok: false, error: String(e) }));
-      await tg(env, "setMyCommands", { commands: [
+      const cmdsOk = await tg(env, "setMyCommands", { commands: [
         { command: "list", description: "Занятые дни и кто записан" },
         { command: "add", description: "Записать человека вручную" },
         { command: "cancel", description: "Отменить запись по номеру" },
@@ -329,7 +329,8 @@ export default {
         { command: "help", description: "Подсказка" },
       ] });
       const kv = env.DB ? "" : "\n⚠️ KV-хранилище DB не подключено — /list и /add работать не будут.";
-      return new Response((hook.ok ? "Готово! Напишите боту /list" : "Ошибка: " + JSON.stringify(hook)) + kv,
+      const menu = cmdsOk ? "\nМеню команд обновлено (list, add, cancel, pay, help). Если в Telegram его не видно — закройте чат с ботом и откройте заново или перезапустите приложение." : "\n⚠️ Меню команд обновить не удалось — попробуйте открыть эту ссылку ещё раз.";
+      return new Response((hook.ok ? "Готово! Напишите боту /list" : "Ошибка: " + JSON.stringify(hook)) + menu + kv,
         { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
 
