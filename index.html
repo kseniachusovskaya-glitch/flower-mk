@@ -66,7 +66,7 @@
   .comps{background:var(--paper)}
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
   .card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
-  .gallery{position:relative;aspect-ratio:4/5;background:#eee;overflow:hidden}
+  .gallery{touch-action:pan-y;position:relative;aspect-ratio:4/5;background:#eee;overflow:hidden}
   .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
   .gallery img.on{opacity:1}
   .gallery .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
@@ -402,6 +402,11 @@ const CONFIG = {
 };
 /* ===================================================================== */
 
+// Прошедшие даты убираются с сайта сами: дата пропадает, как только наступило время начала (по Москве)
+const startOf = d => { const [y,m,day] = d.id.split("-").map(Number), [hh,mm] = d.time.split(":").map(Number);
+  return Date.UTC(y, m-1, day, hh-3, mm); };
+CONFIG.dates = CONFIG.dates.filter(d => startOf(d) > Date.now());
+
 const rub = n => n.toLocaleString("ru-RU") + " ₽";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -439,10 +444,19 @@ document.querySelectorAll("[data-g]").forEach(g => {
   g.querySelector(".prev")?.addEventListener("click",()=>show(i-1));
   g.querySelector(".next")?.addEventListener("click",()=>show(i+1));
   dots.forEach((d,k)=>d.addEventListener("click",()=>show(k)));
+  // свайп пальцем влево/вправо
+  let x0=null, y0=null;
+  g.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  g.addEventListener("touchend",e=>{
+    if (x0===null) return;
+    const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if (Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) show(dx<0 ? i+1 : i-1);
+  },{passive:true});
 });
 
 // form options
-$("dateOpts").innerHTML = CONFIG.dates.map((d,i) => `
+$("dateOpts").innerHTML = CONFIG.dates.length ? "" : `<p style="margin:0;color:var(--muted)">Все даты прошли — новые скоро появятся. Напишите нам, чтобы записаться заранее.</p>`;
+$("dateOpts").innerHTML += CONFIG.dates.map((d,i) => `
   <div class="opt"><input type="radio" name="date" id="d${i}" value="${d.id}">
   <label for="d${i}"><span><b>${d.title}</b><br><small>${d.day}, ${d.time}</small></span></label></div>`).join("");
 $("compOpts").innerHTML = CONFIG.compositions.map(c => `

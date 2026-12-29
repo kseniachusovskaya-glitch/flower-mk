@@ -166,6 +166,9 @@ async function handleBooking(request, env, reply) {
     if (b.status !== "cancelled") b.status = "client_paid";
   } else {
     if (existing) return reply(200, { ok: true, id }); // повтор той же заявки — уже записана
+    const dd = DATES.find(x => x.id === f.dateId);
+    if (dd) { const [y, mo, da] = dd.id.split("-").map(Number);
+      if (Date.now() >= Date.UTC(y, mo - 1, da, EVENT.hour - EVENT.tz, EVENT.minutes)) return reply(409, { ok: false, error: "past" }); }
     if (env.DB && DATES.some(x => x.id === f.dateId)) {
       const left = SEATS - taken(await allB(env))[f.dateId];
       if (left < qty) return reply(409, { ok: false, error: "full", left: Math.max(0, left) });
